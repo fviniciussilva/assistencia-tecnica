@@ -8,6 +8,8 @@
 
 Este repositório reúne a aplicação **Sistemix OS** (gestão de orçamentos, triagem de bancada, fila de serviços e histórico de atendimentos na nuvem com Python, Streamlit e Supabase) junto à landing page e documentação do ecossistema da **Solucell SP** e **Sistemix Brasil**.
 
+🔗 Teste ao vivo (com Modo Demo): https://sistemix.streamlit.app/ 
+
 ---
 
 ## 📖 Evolução do Projeto: Bancada, Engenharia de Software e SaaS
