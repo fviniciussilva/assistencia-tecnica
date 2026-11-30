@@ -14,6 +14,7 @@ from supabase_db import (
     concluir_os_para_historico,
     remover_os_bancada,
     salvar_catalogo_usuario,
+    verificar_status_assinatura,
 )
 
 # 1. Configuração da Página
@@ -346,6 +347,11 @@ is_demo = st.session_state.modo_demo
 user_id = None if is_demo else st.session_state.sb_user.id
 user_email = "Visitante (Modo Demo)" if is_demo else st.session_state.sb_user.email
 
+# Verificação de Assinatura / Trial para Contas Reais
+status_conta = {"ativo": True, "plano": "demo", "dias_restantes": 999, "mensagem": "⚡ Modo Demonstração"}
+if not is_demo and user_id:
+    status_conta = verificar_status_assinatura(user_id, user_email)
+
 if "dados_carregados" not in st.session_state or not st.session_state.dados_carregados:
     if is_demo:
         st.session_state.perfil_loja = {
@@ -485,6 +491,18 @@ def buscar_modelos_eficaz(catalogo_dict: dict, consulta: str, marca_filtrada: st
 # 8. Barra Lateral (Configurações da Loja Salvas na Conta)
 with st.sidebar:
     st.markdown(f"👤 **{user_email}**")
+    if not is_demo:
+        st.info(status_conta["mensagem"])
+        if status_conta["plano"] == "trial":
+            msg_upgrade = urllib.parse.quote(
+                f"Olá Fernando! Estou testando o Sistemix OS ({user_email}) e quero assinar o Plano Pro (R$ 49,90/mês)."
+            )
+            st.link_button(
+                "🚀 Assinar Plano Pro (R$ 49,90)",
+                f"https://wa.me/{DEV_WHATSAPP}?text={msg_upgrade}",
+                use_container_width=True,
+            )
+
     texto_sair = "🔙 Sair do Demo / Criar Conta" if is_demo else "🚪 Sair da Conta"
     if st.button(texto_sair, use_container_width=True):
         if not is_demo:
@@ -546,6 +564,33 @@ with st.sidebar:
     link_dev = f"https://wa.me/{DEV_WHATSAPP}?text={urllib.parse.quote(msg_venda_dev)}"
     st.info("🚀 **Sistema White-Label para Assistências**")
     st.markdown(f"[📲 Suporte / Implantação: {DEV_WHATSAPP_EXIBICAO}]({link_dev})")
+
+# Bloqueio caso o período de teste ou assinatura da conta real tenha expirado
+if not is_demo and not status_conta["ativo"]:
+    st.markdown(
+        '<div class="hero-header">'
+        '<p class="main-title">🔒 Período de Teste / Assinatura Encerrado</p>'
+        '<p class="sub-title">Renove seu acesso ao Sistemix OS para continuar usando sua bancada, catálogo e histórico na nuvem.</p>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+    st.warning(f"A conta **{user_email}** não possui dias ativos no momento.")
+    st.markdown(
+        """
+        ### Planos disponíveis para sua assistência técnica
+        * **Plano Bancada Mensal:** **R$ 49,90 / mês** *(Pix ou Cartão)*
+        * **Plano Loja Anual:** **R$ 39,90 / mês** *(condição especial no pacote anual)*
+        """
+    )
+    msg_renovar = urllib.parse.quote(
+        f"Olá Fernando! Meu teste no Sistemix OS venceu ({user_email}) e quero liberar meu acesso."
+    )
+    st.link_button(
+        "💬 Liberar Acesso Agora pelo WhatsApp",
+        f"https://wa.me/{DEV_WHATSAPP}?text={msg_renovar}",
+        type="primary",
+    )
+    st.stop()
 
 # 9. Precificação & Argumento Técnico
 def calcular_preco_final(custo_peca: float) -> dict:

@@ -1,7 +1,10 @@
 # -*- coding: utf-8 -*-
+from datetime import datetime, timezone, timedelta
 import json
 from supabase import create_client, Client
 import streamlit as st
+
+ADMIN_EMAILS = ["fv050795@gmail.com"]
 
 
 @st.cache_resource
@@ -20,6 +23,107 @@ def _cliente_autenticado() -> Client:
         except Exception:
             pass
     return sb
+
+
+def _parse_data_iso(valor) -> datetime | None:
+    if not valor:
+        return None
+    if isinstance(valor, datetime):
+        return valor if valor.tzinfo else valor.replace(tzinfo=timezone.utc)
+    try:
+        dt = datetime.fromisoformat(str(valor).replace("Z", "+00:00"))
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except Exception:
+        return None
+
+
+def verificar_status_assinatura(user_id: str, email_usuario: str = "") -> dict:
+    """
+    Consulta `perfis_lojas` por `user_id` e retorna o status do acesso:
+    - ativo (bool)
+    - plano ('admin', 'pro', 'trial' ou 'expirado')
+    - dias_restantes (int)
+    - mensagem (str)
+    """
+    email_limpo = (email_usuario or "").strip().lower()
+    if email_limpo in [e.lower() for e in ADMIN_EMAILS]:
+        return {
+            "ativo": True,
+            "plano": "admin",
+            "dias_restantes": 999,
+            "mensagem": "👑 Conta Administrador (Sistemix Brasil)",
+        }
+
+    sb = _cliente_autenticado()
+    agora = datetime.now(timezone.utc)
+
+    try:
+        resp = (
+            sb.table("perfis_lojas")
+            .select("plano, trial_ate, assinatura_ate")
+            .eq("user_id", user_id)
+            .execute()
+        )
+    except Exception:
+        # Fallback seguro caso as colunas ainda não existam no banco
+        return {
+            "ativo": True,
+            "plano": "trial",
+            "dias_restantes": 7,
+            "mensagem": "🎁 Teste Grátis: 7 dias restantes",
+        }
+
+    if not resp.data:
+        trial_fim = agora + timedelta(days=7)
+        try:
+            sb.table("perfis_lojas").upsert(
+                {
+                    "user_id": user_id,
+                    "plano": "trial",
+                    "trial_ate": trial_fim.isoformat(),
+                },
+                on_conflict="user_id",
+            ).execute()
+        except Exception:
+            pass
+        return {
+            "ativo": True,
+            "plano": "trial",
+            "dias_restantes": 7,
+            "mensagem": "🎁 Teste Grátis: 7 dias restantes",
+        }
+
+    dados = resp.data[0]
+    plano = (dados.get("plano") or "trial").lower()
+    assinatura_ate = _parse_data_iso(dados.get("assinatura_ate"))
+    trial_ate = _parse_data_iso(dados.get("trial_ate"))
+
+    # 1. Assinatura Pro ativa
+    if plano == "pro" and assinatura_ate and assinatura_ate >= agora:
+        dias = max(0, (assinatura_ate - agora).days)
+        return {
+            "ativo": True,
+            "plano": "pro",
+            "dias_restantes": dias,
+            "mensagem": f"✅ Plano Pro ativo ({dias} dia(s) restante(s))",
+        }
+
+    # Se o plano estava marcado como 'pro' mas a data expirou, cai para checar trial ou expirar
+    if trial_ate and trial_ate >= agora:
+        dias = max(1, (trial_ate - agora).days)
+        return {
+            "ativo": True,
+            "plano": "trial",
+            "dias_restantes": dias,
+            "mensagem": f"⏳ Teste Grátis: {dias} dia(s) restante(s)",
+        }
+
+    return {
+        "ativo": False,
+        "plano": "expirado",
+        "dias_restantes": 0,
+        "mensagem": "🔒 Período de teste encerrado",
+    }
 
 
 def carregar_dados_usuario(user_id: str, catalogo_padrao: dict) -> dict:
