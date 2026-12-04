@@ -2,8 +2,8 @@ name: Manter Sistemix OS Acordado
 
 on:
   schedule:
-    - cron: '0 */12 * * *' # Roda automaticamente a cada 12 horas
-  workflow_dispatch:       # Permite testar manualmente com 1 clique
+    - cron: '0 */12 * * *' 
+  workflow_dispatch:       
 
 jobs:
   ping:
@@ -11,5 +11,5 @@ jobs:
     steps:
       - name: Acessar aplicativo no Streamlit Cloud
         run: |
-          curl -I -L -s --max-time 30 https://SUA_URL_AQUI.streamlit.app > /dev/null
+          curl -I -L -s --max-time 30 https://sistemix.streamlit.app/ > /dev/null
           echo "Ping enviado com sucesso!"
