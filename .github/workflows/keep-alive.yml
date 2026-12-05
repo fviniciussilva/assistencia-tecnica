@@ -11,5 +11,5 @@ jobs:
     steps:
       - name: Acessar aplicativo no Streamlit Cloud
         run: |
-          curl -f -I -L -s --max-time 30 https://sistemix.streamlit.app/ > /dev/null
+          curl -f -L -s -A "Mozilla/5.0" --max-redirs 10 --max-time 30 https://sistemix.streamlit.app/ > /dev/null
           echo "Ping enviado com sucesso!"
