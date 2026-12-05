@@ -10,6 +10,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Acessar aplicativo no Streamlit Cloud
-        run: |
-          curl -I -L -s --max-time 30 https://sistemix.streamlit.app/ > /dev/null
+        run: curl -I -L -s --max-time 30 https://sistemix.streamlit.app/ > /dev/null
           echo "Ping enviado com sucesso!"
