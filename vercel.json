@@ -1,0 +1,26 @@
+{
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/pol%C3%ADtica-de-privacidade.html",
+      "destination": "/politica-de-privacidade.html",
+      "permanent": true
+    },
+    {
+      "source": "/política-de-privacidade.html",
+      "destination": "/politica-de-privacidade.html",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

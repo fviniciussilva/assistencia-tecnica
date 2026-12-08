@@ -1,90 +1,88 @@
-# ⚡ Sistemix OS & Solucell SP
+# ⚡ Solucell SP & Sistemix OS
 
-[![Deploy Status](https://img.shields.io/badge/Deploy-Streamlit_&_Vercel-black?logo=streamlit)](#)
-[![Backend](https://img.shields.io/badge/Backend-Supabase_PostgreSQL-3ECF8E?logo=supabase&logoColor=white)](#)
-[![Tech Stack](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](#)
-[![Frontend](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](#)
-[![Styling](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwind-css&logoColor=white)](#)
+[![Deploy Site](https://img.shields.io/badge/Site-solucellsp.com.br-e5a94e?style=flat-square)](https://www.solucellsp.com.br/)
+[![Deploy SaaS](https://img.shields.io/badge/SaaS-sistemix.streamlit.app-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://sistemix.streamlit.app/)
+[![Backend](https://img.shields.io/badge/Backend-Supabase_PostgreSQL-3ECF8E?style=flat-square&logo=supabase&logoColor=white)](#)
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white)](#)
 
-Este repositório reúne a aplicação **Sistemix OS** (gestão de orçamentos, triagem de bancada, fila de serviços e histórico de atendimentos na nuvem com Python, Streamlit e Supabase) junto à landing page e documentação do ecossistema da **Solucell SP** e **Sistemix Brasil**.
+Repositório oficial unificando duas frentes complementares:
 
-🔗 Teste ao vivo (com Modo Demo): https://sistemix.streamlit.app/ 
-
----
-
-## 📖 Evolução do Projeto: Bancada, Engenharia de Software e SaaS
-
-O projeto nasceu na prática da assistência técnica móvel com a **Solucell SP**, resolvendo gargalos reais de balcão e bancada — como calcular margens e taxas de maquininha com rapidez, registrar checklists de entrada, enviar orçamentos e avisos de retirada pelo WhatsApp e manter o histórico de serviços prestados.
-
-Com o avanço na graduação em **Análise e Desenvolvimento de Sistemas (ADS)**, a ferramenta evoluiu para o **Sistemix OS**, estruturado como aplicação multi-tenant na nuvem para atender tanto a operação própria quanto outras assistências técnicas por meio da vitrine **Sistemix Brasil**.
+1. **Landing Page Solucell SP (`/` + `assets/`)** — Site oficial em produção na Vercel ([www.solucellsp.com.br](https://www.solucellsp.com.br/)), focado em captação de orçamentos via WhatsApp e SEO local para assistência técnica móvel de smartphones em São Paulo.
+2. **Sistemix OS (`bot/`)** — Aplicação web multi-tenant em Python, Streamlit e Supabase ([sistemix.streamlit.app](https://sistemix.streamlit.app/)) para precificação de peças, triagem de bancada, fila de ordens de serviço (OS) e histórico na nuvem.
 
 ---
 
-## 🚀 O que este repositório contém?
-
-### 1. Sistemix OS — Aplicação Web em Python & Streamlit (`bot/`)
-- **Autenticação e Conta Individual:** Login e cadastro via e-mail/senha e integração com Google OAuth via **Supabase Auth**, além de **Modo Demonstração (1 clique)** para avaliação sem gravação no banco.
-- **Banco de Dados na Nuvem e Isolamento (RLS):** Persistência em **PostgreSQL (Supabase)** com **Row Level Security (RLS)** para isolar o perfil da loja, a fila de bancada, o catálogo importado e o histórico de cada usuário.
-- **Busca de Peças, Precificação e WhatsApp:** Consulta rápida no catálogo de peças, calculadora avulsa com margem, mão de obra e taxa de maquininha, modo balcão (ocultando custos internos) e geração de links diretos para o WhatsApp.
-- **Triagem, Fila de Bancada e Histórico de OS:** Checklist de entrada, fila de aparelhos em andamento, aviso de aparelho pronto e conclusão de OS movendo o atendimento para o **Histórico de OS** com busca e exportação em `.CSV`.
-- **Importador de Planilhas:** Carregamento e mesclagem de tabelas de fornecedores em `.CSV` e `.xlsx` (`pandas` e `openpyxl`).
-- **Organização Modular:** Código dividido em `app.py`, `supabase_db.py`, `catalogo_pecas.py` e configurações em `.streamlit/config.toml` e `.streamlit/secrets.toml` (ignorado via `.gitignore`).
-
-### 2. Frontend / Landing Page & Documentação (Raiz)
-- Interface web em **HTML5**, **Tailwind CSS** e **JavaScript** (`index.html`, `politica-de-privacidade.html`, `request-form.js`), com identidade visual escura e canais de contato.
-
----
-
-## 🗂️ Estrutura de Arquivos
+## 🗂️ Arquitetura e Organização do Repositório
 
 ```text
-├── bot/
+assistencia-tecnica/
+├── assets/
+│   ├── css/
+│   │   └── styles.css                  # Design system Preto & Dourado da Solucell SP
+│   ├── img/
+│   │   └── logo-solucell.jpg           # Avatar otimizado (320x320) para carregamento rápido
+│   └── js/
+│       └── main.js                     # Menu mobile, FAQ acessível e gerador de orçamento WhatsApp
+├── bot/                                # Sistemix OS (Streamlit + Supabase)
 │   ├── .streamlit/
-│   │   ├── config.toml         # Tema escuro do Streamlit
-│   │   └── secrets.toml        # Credenciais Supabase (local / não versionado)
-│   ├── app.py                  # Interface principal, autenticação, abas e regras de precificação
-│   ├── catalogo_pecas.py       # Base padrão de peças e modelos
-│   ├── supabase_db.py          # Conexão Supabase, CRUD multi-tenant e histórico de OS
-│   └── requirements.txt        # Dependências Python (streamlit, pandas, openpyxl, supabase)
-├── .gitignore
-├── index.html
-├── politica-de-privacidade.html
-├── request-form.js
-└── solucell.jpg
-⚙️ Como Rodar Localmente
-Clone o repositório e acesse a pasta da aplicação:
+│   │   ├── config.toml                 # Tema visual do Streamlit
+│   │   └── secrets.toml.example        # Modelo de credenciais locais (secrets.toml real é ignorado)
+│   ├── app.py                          # Interface principal, login, precificação e gestão de OS
+│   ├── catalogo_pecas.py               # Catálogo base de peças e modelos
+│   ├── supabase_db.py                  # Camada de dados Supabase (Auth + CRUD + RLS)
+│   └── requirements.txt                # Dependências Python
+├── .devcontainer/
+│   └── devcontainer.json               # Configuração de container de desenvolvimento
+├── .github/
+│   └── workflows/
+│       └── keep-alive.yml              # GitHub Action para manter o app Streamlit ativo
+├── .gitignore                          # Proteção contra versionamento de segredos e caches
+├── index.html                          # Página principal Solucell SP (SEO local + Schema JSON-LD)
+├── politica-de-privacidade.html        # Política de Privacidade (LGPD) alinhada à marca
+├── solucell.jpg                        # Banner OpenGraph otimizado (1280x714) para compartilhamento
+├── vercel.json                         # Redirecionamentos 301 e cache de estáticos na Vercel
+└── README.md
+```
 
-Bash
-git clone [https://github.com/fviniciussilva/assistencia-tecnica.git](https://github.com/fviniciussilva/assistencia-tecnica.git)
-cd assistencia-tecnica/bot
-Crie e ative um ambiente virtual e instale as dependências:
+---
 
-Bash
+## 🌐 1. Site Institucional — Solucell SP (Vercel)
+
+- **Identidade Visual:** Preto grafite e dourado metálico, alinhada ao Instagram oficial [`@solucellsp`](https://www.instagram.com/solucellsp/).
+- **Conversão Direta:** Botão flutuante e CTAs abrindo o WhatsApp oficial em **1 clique**, além de simulador rápido que pré-seleciona o serviço e monta a ficha do aparelho.
+- **Performance & SEO Local:** Imagens otimizadas (< 60 KB), dados estruturados `LocalBusiness` (Schema.org JSON-LD), URLs canônicas padronizadas e cobertura explícita das regiões de São Paulo.
+
+Para testar localmente:
+
+```bash
+python -m http.server 8000
+# Acesse http://localhost:8000
+```
+
+---
+
+## 🛠️ 2. Sistemix OS — Gestão de Assistência Técnica (`bot/`)
+
+- **Autenticação Multi-Tenant:** Login via e-mail/senha, Google OAuth (Supabase Auth) e **Modo Demonstração** em 1 clique.
+- **Isolamento com RLS:** Tabelas `perfis_lojas`, `fila_bancada`, `catalogos_usuarios` e `historico_os` no PostgreSQL (Supabase).
+- **Calculadora e Triagem:** Cálculo automático de margem, mão de obra e taxas de maquininha, modo balcão, importação de planilhas `.csv`/`.xlsx` e disparo de status pelo WhatsApp.
+
+### Como rodar o Sistemix OS localmente
+
+```bash
+cd bot
 python -m venv .venv
 # Windows (PowerShell):
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-Configure o Supabase:
 
-Crie um projeto no Supabase e execute os scripts SQL das tabelas perfis_lojas, fila_bancada, catalogos_usuarios e historico_os com RLS habilitado.
-
-Crie o arquivo .streamlit/secrets.toml dentro de bot/ com:
-
-Ini, TOML
-SUPABASE_URL = "SUA_PROJECT_URL"
-SUPABASE_KEY = "SUA_CHAVE_PUBLICAVEL"
-Inicie o Sistemix OS:
-
-Bash
+# Crie seu arquivo local de credenciais a partir do exemplo:
+copy .streamlit\secrets.toml.example .streamlit\secrets.toml
 streamlit run app.py
-🛠️ Stack Tecnológico
-Linguagens: Python, SQL, HTML5, CSS3, JavaScript.
+```
 
-Frameworks e Bibliotecas: Streamlit, Supabase (supabase-py), Pandas, OpenPyXL, Tailwind CSS.
+---
 
-Banco de Dados e Cloud: Supabase (PostgreSQL + Auth + RLS), Streamlit Community Cloud, Vercel.
+## 👤 Autor
 
-💡 Filosofia do Projeto
-"Transformar problemas reais do dia a dia em software funcional, claro e acessível."
-
-Desenvolvido por Fernando Vinícius da Silva — Estudante de Análise e Desenvolvimento de Sistemas (ADS) e técnico em manutenção de dispositivos móveis.
+Desenvolvido por **Fernando Vinícius da Silva** — Análise e Desenvolvimento de Sistemas (ADS) & Especialista em Manutenção de Dispositivos Móveis (**Solucell SP / Sistemix Brasil**).

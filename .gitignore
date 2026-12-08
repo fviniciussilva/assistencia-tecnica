@@ -1,4 +1,17 @@
-.streamlit/secrets.toml
+# Ambientes Python e caches
+.venv/
+venv/
+ENV/
 __pycache__/
 *.py[cod]
+*$py.class
+
+# Segredos e variáveis locais (nunca versionar)
 .env
+.env.*
+**/.streamlit/secrets.toml
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+*.log
