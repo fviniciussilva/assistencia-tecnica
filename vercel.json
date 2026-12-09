@@ -1,5 +1,11 @@
 {
   "cleanUrls": false,
+  "rewrites": [
+    {
+      "source": "/links",
+      "destination": "/links.html"
+    }
+  ],
   "redirects": [
     {
       "source": "/pol%C3%ADtica-de-privacidade.html",
