@@ -1,5 +1,6 @@
 (() => {
     const WHATSAPP_NUMBER = '5511939432371';
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // 1. Mobile Menu
     const btnMobile = document.getElementById('mobile-menu-button');
@@ -29,7 +30,126 @@
         });
     }
 
-    // 2. FAQ Accordion
+    // 2. Scroll Progress Bar & Dynamic Header Glass State (rAF throttled)
+    const progressBar = document.getElementById('scroll-progress');
+    const siteHeader = document.getElementById('site-header');
+    let scrollTicking = false;
+
+    const updateScrollUI = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+
+        if (siteHeader) {
+            siteHeader.classList.toggle('is-scrolled', scrollTop > 24);
+        }
+
+        if (progressBar) {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+            progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+        }
+
+        scrollTicking = false;
+    };
+
+    window.addEventListener(
+        'scroll',
+        () => {
+            if (!scrollTicking) {
+                window.requestAnimationFrame(updateScrollUI);
+                scrollTicking = true;
+            }
+        },
+        { passive: true }
+    );
+    updateScrollUI();
+
+    // 3. Navigation ScrollSpy (Highlights active section in top navbar)
+    const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
+    if (navLinks.length > 0 && 'IntersectionObserver' in window) {
+        const linkMap = new Map();
+        navLinks.forEach((link) => {
+            const id = link.getAttribute('href')?.slice(1);
+            if (id) linkMap.set(id, link);
+        });
+
+        const spyObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const activeId = entry.target.id;
+                        navLinks.forEach((lnk) => lnk.classList.remove('is-active'));
+                        const activeLink = linkMap.get(activeId);
+                        if (activeLink) activeLink.classList.add('is-active');
+                    }
+                });
+            },
+            { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+        );
+
+        linkMap.forEach((_, id) => {
+            const section = document.getElementById(id);
+            if (section) spyObserver.observe(section);
+        });
+    }
+
+    // 4. Staggered Scroll Reveal Animations
+    document.querySelectorAll('[data-stagger]').forEach((group) => {
+        const step = Number(group.getAttribute('data-stagger')) || 80;
+        Array.from(group.children).forEach((child, index) => {
+            if (child.hasAttribute('data-reveal') && !child.style.getPropertyValue('--reveal-delay')) {
+                child.style.setProperty('--reveal-delay', `${Math.min(index * step, 420)}ms`);
+            }
+        });
+    });
+
+    const revealElements = document.querySelectorAll('[data-reveal]');
+    if (revealElements.length > 0) {
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+            revealElements.forEach((el) => el.classList.add('is-visible'));
+        } else {
+            const revealObserver = new IntersectionObserver(
+                (entries, observer) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+            );
+
+            revealElements.forEach((el) => revealObserver.observe(el));
+        }
+    }
+
+    // 5. Interactive Gold Cursor Spotlight on Luxury Cards (Fine pointer devices only)
+    if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('.card-luxury').forEach((card) => {
+            card.addEventListener(
+                'pointermove',
+                (event) => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mouse-x', `${(event.clientX - rect.left).toFixed(1)}px`);
+                    card.style.setProperty('--mouse-y', `${(event.clientY - rect.top).toFixed(1)}px`);
+                },
+                { passive: true }
+            );
+        });
+    }
+
+    // 6. Floating WhatsApp Smart Welcome Badge
+    const floatWaBtn = document.getElementById('float-wa-btn');
+    if (floatWaBtn && !prefersReducedMotion) {
+        window.setTimeout(() => {
+            floatWaBtn.classList.add('show-hint');
+            window.setTimeout(() => {
+                floatWaBtn.classList.remove('show-hint');
+            }, 5500);
+        }, 2800);
+    }
+
+    // 7. FAQ Accordion
     document.querySelectorAll('.faq-question').forEach((button) => {
         button.addEventListener('click', () => {
             const targetId = button.getAttribute('aria-controls');
@@ -56,7 +176,7 @@
         });
     });
 
-    // 3. Service Card Quick-Select -> Pre-fills Quote Form
+    // 8. Service Card Quick-Select -> Pre-fills Quote Form with Subtle Highlight
     const serviceSelect = document.getElementById('requested-service');
     const modelInput = document.getElementById('device-model');
 
@@ -73,11 +193,11 @@
             }
             window.setTimeout(() => {
                 if (modelInput) modelInput.focus({ preventScroll: true });
-            }, 350);
+            }, 380);
         });
     });
 
-    // 4. WhatsApp Quote Form Builder
+    // 9. WhatsApp Quote Form Builder
     const form = document.getElementById('request-form');
     if (form) {
         form.addEventListener('submit', (event) => {
@@ -121,7 +241,7 @@
         });
     }
 
-    // 5. Footer Year
+    // 10. Footer Year
     const footerYear = document.getElementById('footer-year');
     if (footerYear) {
         footerYear.textContent = String(new Date().getFullYear());

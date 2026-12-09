@@ -203,32 +203,36 @@
         ]
     }
     </script>
+    <script>document.documentElement.classList.add('js-ready');</script>
 </head>
 <body>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
     <div class="bg-circuit" aria-hidden="true"></div>
 
     <!-- Botão Flutuante Direto para o WhatsApp (1 clique, sem travar em formulário) -->
     <a href="https://wa.me/5511939432371?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Solucell%20SP%20e%20gostaria%20de%20um%20or%C3%A7amento%20r%C3%A1pido."
        target="_blank"
        rel="noopener noreferrer"
+       id="float-wa-btn"
        class="float-wa"
        aria-label="Falar agora com a Solucell SP no WhatsApp">
+        <span class="float-wa-label" aria-hidden="true">Online · Orçamento rápido</span>
         <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
             <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.09 29.06l6.836-1.792a12.743 12.743 0 0 0 6.078 1.542h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.446h-.004a10.61 10.61 0 0 1-5.408-1.48l-.388-.23-4.056 1.064 1.082-3.954-.252-.402a10.594 10.594 0 0 1-1.624-5.644c0-5.868 4.776-10.644 10.65-10.644 2.844 0 5.516 1.108 7.526 3.12a10.576 10.576 0 0 1 3.118 7.528c0 5.868-4.776 10.642-10.644 10.642zm5.84-7.972c-.32-.16-1.894-.934-2.188-1.04-.294-.108-.508-.16-.72.16-.214.32-.826 1.04-1.014 1.254-.186.214-.374.24-.694.08-.32-.16-1.352-.498-2.574-1.588-.952-.848-1.594-1.896-1.78-2.216-.188-.32-.02-.494.14-.654.144-.144.32-.374.48-.56.16-.188.214-.32.32-.534.108-.214.054-.4-.026-.56-.08-.16-.72-1.734-.988-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668 0 1.574 1.146 3.094 1.306 3.308.16.214 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.126.614-.092 1.894-.774 2.16-1.522.268-.746.268-1.386.188-1.52-.08-.134-.294-.214-.614-.374z"/>
         </svg>
     </a>
 
     <!-- Cabeçalho -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-[#070a0f]/90 backdrop-blur-xl border-b border-white/10">
+    <header id="site-header" class="site-header fixed top-0 left-0 right-0 z-50 bg-[#070a0f]/85 backdrop-blur-xl border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 md:h-20">
-                <a href="#inicio" class="flex items-center gap-3" aria-label="Solucell SP — Início">
+                <a href="#inicio" class="flex items-center gap-3 group" aria-label="Solucell SP — Início">
                     <img src="assets/img/logo-solucell.jpg"
                          alt="Logotipo Solucell SP"
                          width="44"
                          height="44"
                          fetchpriority="high"
-                         class="w-11 h-11 rounded-full object-cover border border-[#e5a94e]/40 shadow-md">
+                         class="w-11 h-11 rounded-full object-cover border border-[#e5a94e]/40 shadow-md transition-transform duration-300 group-hover:scale-105">
                     <div>
                         <span class="font-extrabold text-white text-base sm:text-lg tracking-tight block leading-none">
                             SOLUCELL <span class="text-[#f6cb7a]">SP</span>
@@ -240,10 +244,10 @@
                 </a>
 
                 <nav class="hidden md:flex items-center gap-7 text-sm font-semibold" aria-label="Navegação principal">
-                    <a href="#servicos" class="text-slate-200 hover:text-[#f6cb7a] transition-colors">Serviços</a>
-                    <a href="#como-funciona" class="text-slate-200 hover:text-[#f6cb7a] transition-colors">Como Funciona</a>
-                    <a href="#regioes" class="text-slate-200 hover:text-[#f6cb7a] transition-colors">Regiões em SP</a>
-                    <a href="#perguntas" class="text-slate-200 hover:text-[#f6cb7a] transition-colors">Dúvidas</a>
+                    <a href="#servicos" class="nav-link text-slate-200 hover:text-[#f6cb7a] transition-colors">Serviços</a>
+                    <a href="#como-funciona" class="nav-link text-slate-200 hover:text-[#f6cb7a] transition-colors">Como Funciona</a>
+                    <a href="#regioes" class="nav-link text-slate-200 hover:text-[#f6cb7a] transition-colors">Regiões em SP</a>
+                    <a href="#perguntas" class="nav-link text-slate-200 hover:text-[#f6cb7a] transition-colors">Dúvidas</a>
                     <a href="https://wa.me/5511939432371?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Solucell%20SP%20e%20quero%20pedir%20um%20or%C3%A7amento."
                        target="_blank"
                        rel="noopener noreferrer"
@@ -285,10 +289,10 @@
 
     <main>
         <!-- Hero Section -->
-        <section id="inicio" class="pt-28 pb-16 md:pt-36 md:pb-24 relative">
+        <section id="inicio" class="pt-28 pb-16 md:pt-36 md:pb-20 relative">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                    <div class="lg:col-span-7">
+                    <div class="lg:col-span-7" data-reveal>
                         <div class="pill-gold mb-6">
                             <span class="dot-live" aria-hidden="true"></span>
                             <span>Assistência Técnica Móvel em São Paulo · SP</span>
@@ -322,15 +326,15 @@
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-slate-300">
-                            <div class="flex items-center gap-2.5 bg-white/[0.03] border border-white/10 rounded-xl px-3.5 py-2.5">
+                            <div class="trust-chip flex items-center gap-2.5 bg-white/[0.03] border border-white/10 rounded-xl px-3.5 py-2.5">
                                 <span class="text-[#f6cb7a] font-bold">✓</span>
                                 <span>Atendimento em casa ou trabalho</span>
                             </div>
-                            <div class="flex items-center gap-2.5 bg-white/[0.03] border border-white/10 rounded-xl px-3.5 py-2.5">
+                            <div class="trust-chip flex items-center gap-2.5 bg-white/[0.03] border border-white/10 rounded-xl px-3.5 py-2.5">
                                 <span class="text-[#f6cb7a] font-bold">✓</span>
                                 <span>Orçamento aprovado antes</span>
                             </div>
-                            <div class="flex items-center gap-2.5 bg-white/[0.03] border border-white/10 rounded-xl px-3.5 py-2.5">
+                            <div class="trust-chip flex items-center gap-2.5 bg-white/[0.03] border border-white/10 rounded-xl px-3.5 py-2.5">
                                 <span class="text-[#f6cb7a] font-bold">✓</span>
                                 <span>iPhone &amp; Android com garantia</span>
                             </div>
@@ -338,8 +342,8 @@
                     </div>
 
                     <!-- Card Hero de Marca & Atalho Rápido -->
-                    <div class="lg:col-span-5">
-                        <div class="card-luxury rounded-3xl p-6 sm:p-8 border border-[#e5a94e]/30 relative overflow-hidden">
+                    <div class="lg:col-span-5 hero-halo" data-reveal="scale" style="--reveal-delay: 120ms;">
+                        <div class="card-luxury card-featured rounded-3xl p-6 sm:p-8 relative overflow-hidden">
                             <div class="rounded-2xl overflow-hidden border border-white/10 mb-6 bg-[#081018]">
                                 <img src="solucell.jpg"
                                      alt="Solucell SP — Assistência Técnica, Reparo em Placas e Software Mobile"
@@ -389,10 +393,34 @@
             </div>
         </section>
 
-        <!-- Seção de Serviços (Alinhada com Alto Ticket & SEO Local) -->
-        <section id="servicos" class="py-20 md:py-28 border-t border-white/5">
+        <!-- Faixa Executiva de Diferenciais -->
+        <div class="stats-strip border-y border-white/10 py-6">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-14">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center" data-stagger="75">
+                    <div data-reveal>
+                        <div class="text-xl sm:text-2xl font-extrabold text-[#f6cb7a]">Em Domicílio</div>
+                        <div class="text-xs text-slate-400 mt-0.5">Casa, escritório ou empresa em SP</div>
+                    </div>
+                    <div data-reveal>
+                        <div class="text-xl sm:text-2xl font-extrabold text-[#f6cb7a]">Mesmo Dia*</div>
+                        <div class="text-xs text-slate-400 mt-0.5">Agilidade em telas, baterias e carga</div>
+                    </div>
+                    <div data-reveal>
+                        <div class="text-xl sm:text-2xl font-extrabold text-[#f6cb7a]">Microsoldagem</div>
+                        <div class="text-xs text-slate-400 mt-0.5">Laboratório próprio de placas</div>
+                    </div>
+                    <div data-reveal>
+                        <div class="text-xl sm:text-2xl font-extrabold text-[#f6cb7a]">100% Testado</div>
+                        <div class="text-xs text-slate-400 mt-0.5">Checklist na entrega + garantia</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Serviços (Alinhada com Alto Ticket & SEO Local) -->
+        <section id="servicos" class="py-20 md:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14" data-reveal>
                     <span class="pill-gold mb-4">Especialidades Técnicas</span>
                     <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
                         O que a Solucell SP resolve para você
@@ -402,9 +430,9 @@
                     </p>
                 </div>
 
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" data-stagger="80">
                     <!-- 1. Troca de Tela -->
-                    <article class="card-luxury card-lift rounded-2xl p-7 flex flex-col justify-between">
+                    <article class="card-luxury card-lift rounded-2xl p-7 flex flex-col justify-between" data-reveal>
                         <div>
                             <div class="flex items-center justify-between mb-5">
                                 <div class="icon-gold">
@@ -430,7 +458,7 @@
                     </article>
 
                     <!-- 2. Troca de Bateria -->
-                    <article class="card-luxury card-lift rounded-2xl p-7 flex flex-col justify-between">
+                    <article class="card-luxury card-lift rounded-2xl p-7 flex flex-col justify-between" data-reveal>
                         <div>
                             <div class="flex items-center justify-between mb-5">
                                 <div class="icon-gold">
@@ -456,7 +484,7 @@
                     </article>
 
                     <!-- 3. Reparo em Placas -->
-                    <article class="card-luxury card-lift rounded-2xl p-7 flex flex-col justify-between">
+                    <article class="card-luxury card-lift rounded-2xl p-7 flex flex-col justify-between" data-reveal>
                         <div>
                             <div class="flex items-center justify-between mb-5">
                                 <div class="icon-gold">
@@ -482,7 +510,7 @@
                     </article>
 
                     <!-- 4. Software Mobile -->
-                    <article class="card-luxury card-lift rounded-2xl p-7 flex flex-col justify-between">
+                    <article class="card-luxury card-lift rounded-2xl p-7 flex flex-col justify-between" data-reveal>
                         <div>
                             <div class="flex items-center justify-between mb-5">
                                 <div class="icon-gold">
@@ -508,7 +536,7 @@
                     </article>
 
                     <!-- 5. Conectores, Câmeras e Áudio -->
-                    <article class="card-luxury card-lift rounded-2xl p-7 flex flex-col justify-between">
+                    <article class="card-luxury card-lift rounded-2xl p-7 flex flex-col justify-between" data-reveal>
                         <div>
                             <div class="flex items-center justify-between mb-5">
                                 <div class="icon-gold">
@@ -535,7 +563,7 @@
                     </article>
 
                     <!-- 6. Recuperação de Dados -->
-                    <article class="card-luxury card-lift rounded-2xl p-7 flex flex-col justify-between">
+                    <article class="card-luxury card-lift rounded-2xl p-7 flex flex-col justify-between" data-reveal>
                         <div>
                             <div class="flex items-center justify-between mb-5">
                                 <div class="icon-gold">
@@ -566,7 +594,7 @@
         <!-- Como Funciona em 4 Passos -->
         <section id="como-funciona" class="py-20 md:py-24 bg-[#0b1018]/80 border-y border-white/5">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-14">
+                <div class="text-center max-w-3xl mx-auto mb-14" data-reveal>
                     <span class="pill-gold mb-4">Sem Enrolação</span>
                     <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">
                         Como funciona o atendimento em São Paulo
@@ -576,23 +604,23 @@
                     </p>
                 </div>
 
-                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="card-luxury rounded-2xl p-6">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" data-stagger="90">
+                    <div class="card-luxury card-lift rounded-2xl p-6" data-reveal>
                         <span class="text-xs font-extrabold uppercase tracking-widest text-[#f6cb7a] block mb-3">Passo 01</span>
                         <h3 class="text-lg font-bold text-white mb-2">Chame no WhatsApp</h3>
                         <p class="text-sm text-slate-400">Informe o modelo do seu iPhone ou Android, o defeito e o seu bairro em SP.</p>
                     </div>
-                    <div class="card-luxury rounded-2xl p-6">
+                    <div class="card-luxury card-lift rounded-2xl p-6" data-reveal>
                         <span class="text-xs font-extrabold uppercase tracking-widest text-[#f6cb7a] block mb-3">Passo 02</span>
                         <h3 class="text-lg font-bold text-white mb-2">Orçamento Transparente</h3>
                         <p class="text-sm text-slate-400">Passamos valor, opções de peça, prazo estimado e garantia antes de qualquer serviço.</p>
                     </div>
-                    <div class="card-luxury rounded-2xl p-6">
+                    <div class="card-luxury card-lift rounded-2xl p-6" data-reveal>
                         <span class="text-xs font-extrabold uppercase tracking-widest text-[#f6cb7a] block mb-3">Passo 03</span>
                         <h3 class="text-lg font-bold text-white mb-2">Vamos Até Você</h3>
                         <p class="text-sm text-slate-400">Realizamos o reparo em domicílio/trabalho ou fazemos retirada segura para casos de laboratório (placas).</p>
                     </div>
-                    <div class="card-luxury rounded-2xl p-6">
+                    <div class="card-luxury card-lift rounded-2xl p-6" data-reveal>
                         <span class="text-xs font-extrabold uppercase tracking-widest text-[#f6cb7a] block mb-3">Passo 04</span>
                         <h3 class="text-lg font-bold text-white mb-2">Testado + Garantia</h3>
                         <p class="text-sm text-slate-400">Checklist completo de funcionamento na entrega e garantia registrada do serviço executado.</p>
@@ -600,7 +628,7 @@
                 </div>
 
                 <!-- Faixa de Confiança Técnica & Bastidores Reais -->
-                <div class="mt-10 card-luxury rounded-2xl p-6 sm:p-8 border border-[#e5a94e]/25 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div class="mt-10 card-luxury rounded-2xl p-6 sm:p-8 border border-[#e5a94e]/25 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6" data-reveal>
                     <div class="space-y-2 max-w-2xl">
                         <span class="text-xs font-extrabold uppercase tracking-widest text-[#f6cb7a]">Segurança &amp; Transparência Total</span>
                         <h3 class="text-xl sm:text-2xl font-bold text-white">Acompanhe nossos reparos reais e dicas técnicas</h3>
@@ -629,7 +657,7 @@
         <!-- SEO Local: Regiões Atendidas em São Paulo -->
         <section id="regioes" class="py-20 md:py-24">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="card-luxury rounded-3xl p-7 sm:p-10 lg:p-12 border border-[#e5a94e]/25">
+                <div class="card-luxury rounded-3xl p-7 sm:p-10 lg:p-12 border border-[#e5a94e]/25" data-reveal="scale">
                     <div class="grid lg:grid-cols-12 gap-8 items-center">
                         <div class="lg:col-span-5">
                             <span class="pill-gold mb-4">Cobertura em SP</span>
@@ -648,19 +676,19 @@
                         </div>
 
                         <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 text-sm">
-                            <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4">
+                            <div class="trust-chip bg-white/[0.03] border border-white/10 rounded-2xl p-4">
                                 <h3 class="font-bold text-[#f6cb7a] mb-1.5">Centro &amp; Região Paulista</h3>
                                 <p class="text-slate-400 text-xs leading-relaxed">Av. Paulista, Bela Vista, Consolação, Higienópolis, Jardins, Paraíso, Liberdade, Santa Cecília e República.</p>
                             </div>
-                            <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4">
+                            <div class="trust-chip bg-white/[0.03] border border-white/10 rounded-2xl p-4">
                                 <h3 class="font-bold text-[#f6cb7a] mb-1.5">Zona Sul &amp; Sudoeste</h3>
                                 <p class="text-slate-400 text-xs leading-relaxed">Vila Mariana, Moema, Itaim Bibi, Vila Olímpia, Brooklin, Campo Belo, Saúde, Ipiranga e Santo Amaro.</p>
                             </div>
-                            <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4">
+                            <div class="trust-chip bg-white/[0.03] border border-white/10 rounded-2xl p-4">
                                 <h3 class="font-bold text-[#f6cb7a] mb-1.5">Zona Oeste</h3>
                                 <p class="text-slate-400 text-xs leading-relaxed">Pinheiros, Perdizes, Pompeia, Barra Funda, Lapa, Vila Madalena, Butantã e Vila Leopoldina.</p>
                             </div>
-                            <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4">
+                            <div class="trust-chip bg-white/[0.03] border border-white/10 rounded-2xl p-4">
                                 <h3 class="font-bold text-[#f6cb7a] mb-1.5">Zona Leste &amp; Zona Norte</h3>
                                 <p class="text-slate-400 text-xs leading-relaxed">Tatuapé, Mooca, Anália Franco, Belém, Penha, Vila Prudente, Santana, Casa Verde e Tucuruvi (sob consulta).</p>
                             </div>
@@ -673,7 +701,7 @@
         <!-- Formulário Estruturado de Orçamento Rápido -->
         <section id="orcamento" class="py-20 md:py-24 border-t border-white/5">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="card-luxury rounded-3xl p-6 sm:p-10 md:p-12 border border-white/10">
+                <div class="card-luxury card-featured rounded-3xl p-6 sm:p-10 md:p-12 border border-white/10" data-reveal="scale">
                     <div class="text-center mb-9">
                         <span class="pill-gold mb-3">Orçamento Guiado</span>
                         <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
@@ -751,58 +779,58 @@
         <!-- Perguntas Frequentes (FAQ) -->
         <section id="perguntas" class="py-20 md:py-24 border-t border-white/5">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12">
+                <div class="text-center mb-12" data-reveal>
                     <span class="pill-gold mb-3">Dúvidas Comuns</span>
                     <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                         Perguntas frequentes
                     </h2>
                 </div>
 
-                <div class="space-y-4">
-                    <div class="card-luxury rounded-2xl p-6">
+                <div class="space-y-4" data-stagger="70">
+                    <div class="card-luxury rounded-2xl p-6" data-reveal>
                         <button type="button" class="faq-question flex justify-between items-center gap-4" aria-expanded="false" aria-controls="faq-1">
                             <span class="text-base sm:text-lg font-bold text-white">Como funciona o conserto em casa ou no trabalho em SP?</span>
-                            <svg class="w-5 h-5 text-[#f6cb7a] transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <svg class="w-5 h-5 text-[#f6cb7a] transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
-                        <div id="faq-1" class="mt-4 pt-4 border-t border-white/10 text-sm text-slate-300 leading-relaxed" hidden>
+                        <div id="faq-1" class="faq-answer mt-4 pt-4 border-t border-white/10 text-sm text-slate-300 leading-relaxed" hidden>
                             Após você informar o modelo, o defeito e o seu bairro pelo WhatsApp, confirmamos o orçamento e a disponibilidade da peça. Reparos diretos como troca de tela e bateria podem ser agendados no seu endereço; já reparos complexos de placa lógica contam com coleta e entrega combinadas para uso do maquinário de bancada.
                         </div>
                     </div>
 
-                    <div class="card-luxury rounded-2xl p-6">
+                    <div class="card-luxury rounded-2xl p-6" data-reveal>
                         <button type="button" class="faq-question flex justify-between items-center gap-4" aria-expanded="false" aria-controls="faq-2">
                             <span class="text-base sm:text-lg font-bold text-white">O conserto fica pronto no mesmo dia?</span>
-                            <svg class="w-5 h-5 text-[#f6cb7a] transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <svg class="w-5 h-5 text-[#f6cb7a] transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
-                        <div id="faq-2" class="mt-4 pt-4 border-t border-white/10 text-sm text-slate-300 leading-relaxed" hidden>
+                        <div id="faq-2" class="faq-answer mt-4 pt-4 border-t border-white/10 text-sm text-slate-300 leading-relaxed" hidden>
                             Na maioria das trocas de tela, bateria e conectores com peça em estoque, conseguimos concluir no mesmo dia. O prazo exato é sempre informado no orçamento antes de você aprovar o atendimento.
                         </div>
                     </div>
 
-                    <div class="card-luxury rounded-2xl p-6">
+                    <div class="card-luxury rounded-2xl p-6" data-reveal>
                         <button type="button" class="faq-question flex justify-between items-center gap-4" aria-expanded="false" aria-controls="faq-3">
                             <span class="text-base sm:text-lg font-bold text-white">Os serviços possuem garantia?</span>
-                            <svg class="w-5 h-5 text-[#f6cb7a] transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <svg class="w-5 h-5 text-[#f6cb7a] transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
-                        <div id="faq-3" class="mt-4 pt-4 border-t border-white/10 text-sm text-slate-300 leading-relaxed" hidden>
+                        <div id="faq-3" class="faq-answer mt-4 pt-4 border-t border-white/10 text-sm text-slate-300 leading-relaxed" hidden>
                             Sim! Todos os reparos realizados pela Solucell SP acompanham garantia técnica sobre o serviço e a peça substituída, com prazo e condições informados claramente no seu orçamento e comprovante de atendimento.
                         </div>
                     </div>
 
-                    <div class="card-luxury rounded-2xl p-6">
+                    <div class="card-luxury rounded-2xl p-6" data-reveal>
                         <button type="button" class="faq-question flex justify-between items-center gap-4" aria-expanded="false" aria-controls="faq-4">
                             <span class="text-base sm:text-lg font-bold text-white">Quais marcas e formas de pagamento vocês aceitam?</span>
-                            <svg class="w-5 h-5 text-[#f6cb7a] transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <svg class="w-5 h-5 text-[#f6cb7a] transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
-                        <div id="faq-4" class="mt-4 pt-4 border-t border-white/10 text-sm text-slate-300 leading-relaxed" hidden>
+                        <div id="faq-4" class="faq-answer mt-4 pt-4 border-t border-white/10 text-sm text-slate-300 leading-relaxed" hidden>
                             Atendemos linha Apple iPhone e principais marcas Android (Samsung, Motorola, Xiaomi, entre outras). As opções de pagamento (Pix e cartão, inclusive parcelamento) são passadas junto com o orçamento pelo WhatsApp.
                         </div>
                     </div>
