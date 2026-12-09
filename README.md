@@ -39,8 +39,10 @@ assistencia-tecnica/
 ├── .gitignore                          # Proteção contra versionamento de segredos e caches
 ├── index.html                          # Página principal Solucell SP (SEO local + Schema JSON-LD)
 ├── politica-de-privacidade.html        # Política de Privacidade (LGPD) alinhada à marca
+├── robots.txt                          # Diretivas de rastreamento para buscadores e bloqueio de /bot/
+├── sitemap.xml                         # Mapa XML oficial para indexação no Google Search Console
 ├── solucell.jpg                        # Banner OpenGraph otimizado (1280x714) para compartilhamento
-├── vercel.json                         # Redirecionamentos 301 e cache de estáticos na Vercel
+├── vercel.json                         # Redirecionamentos, headers de segurança e cache na Vercel
 └── README.md
 ```
 

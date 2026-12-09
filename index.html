@@ -41,28 +41,165 @@
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "@id": "https://www.solucellsp.com.br/#localbusiness",
-        "name": "Solucell SP",
-        "description": "Assistência técnica móvel para celulares iPhone e Android em São Paulo. Atendimento em casa ou no trabalho para troca de tela, bateria, reparo em placas e software mobile com orçamento prévio pelo WhatsApp e garantia.",
-        "url": "https://www.solucellsp.com.br/",
-        "logo": "https://www.solucellsp.com.br/assets/img/logo-solucell.jpg",
-        "image": "https://www.solucellsp.com.br/solucell.jpg",
-        "telephone": "+5511939432371",
-        "priceRange": "$$",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "São Paulo",
-            "addressRegion": "SP",
-            "addressCountry": "BR"
-        },
-        "areaServed": {
-            "@type": "City",
-            "name": "São Paulo"
-        },
-        "sameAs": [
-            "https://www.instagram.com/solucellsp/",
-            "https://wa.me/5511939432371"
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://www.solucellsp.com.br/#website",
+                "url": "https://www.solucellsp.com.br/",
+                "name": "Solucell SP",
+                "inLanguage": "pt-BR",
+                "publisher": {
+                    "@id": "https://www.solucellsp.com.br/#localbusiness"
+                }
+            },
+            {
+                "@type": "LocalBusiness",
+                "@id": "https://www.solucellsp.com.br/#localbusiness",
+                "name": "Solucell SP",
+                "alternateName": "Solucell SP - Assistência Técnica Móvel de Celulares",
+                "description": "Assistência técnica móvel para celulares iPhone e Android em São Paulo. Atendimento em casa ou no trabalho para troca de tela, bateria, reparo avançado em placas e software mobile com orçamento prévio pelo WhatsApp e garantia.",
+                "url": "https://www.solucellsp.com.br/",
+                "logo": "https://www.solucellsp.com.br/assets/img/logo-solucell.jpg",
+                "image": "https://www.solucellsp.com.br/solucell.jpg",
+                "telephone": "+5511939432371",
+                "priceRange": "$$",
+                "currenciesAccepted": "BRL",
+                "paymentAccepted": "Pix, Cartão de Crédito, Cartão de Débito",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "São Paulo",
+                    "addressRegion": "SP",
+                    "addressCountry": "BR"
+                },
+                "areaServed": [
+                    {
+                        "@type": "City",
+                        "name": "São Paulo"
+                    },
+                    {
+                        "@type": "AdministrativeArea",
+                        "name": "Região Metropolitana de São Paulo"
+                    }
+                ],
+                "openingHoursSpecification": [
+                    {
+                        "@type": "OpeningHoursSpecification",
+                        "dayOfWeek": [
+                            "Monday",
+                            "Tuesday",
+                            "Wednesday",
+                            "Thursday",
+                            "Friday",
+                            "Saturday"
+                        ],
+                        "opens": "08:00",
+                        "closes": "20:00"
+                    }
+                ],
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "telephone": "+55-11-93943-2371",
+                    "contactType": "customer service",
+                    "areaServed": "BR",
+                    "availableLanguage": ["Portuguese"]
+                },
+                "hasOfferCatalog": {
+                    "@type": "OfferCatalog",
+                    "name": "Serviços de Assistência Técnica de Celulares em São Paulo",
+                    "itemListElement": [
+                        {
+                            "@type": "Offer",
+                            "itemOffered": {
+                                "@type": "Service",
+                                "name": "Troca de Tela e Display (iPhone e Android)",
+                                "description": "Substituição de vidro trincado, touch falhando, manchas, listras verdes ou tela apagada em domicílio ou no trabalho em São Paulo."
+                            }
+                        },
+                        {
+                            "@type": "Offer",
+                            "itemOffered": {
+                                "@type": "Service",
+                                "name": "Troca de Bateria de Celular",
+                                "description": "Troca segura de bateria viciada, descarregando rápido, desligando sozinho ou estufada sem perda de arquivos."
+                            }
+                        },
+                        {
+                            "@type": "Offer",
+                            "itemOffered": {
+                                "@type": "Service",
+                                "name": "Reparo Avançado em Placas e Microsoldagem",
+                                "description": "Diagnóstico eletrônico e microsoldagem em bancada para aparelhos em curto, que não ligam, oxidados ou sem sinal."
+                            }
+                        },
+                        {
+                            "@type": "Offer",
+                            "itemOffered": {
+                                "@type": "Service",
+                                "name": "Software Mobile e Restauração",
+                                "description": "Correção de loop infinito, travamentos, falhas de atualização, backup e restauração limpa de iOS e Android."
+                            }
+                        },
+                        {
+                            "@type": "Offer",
+                            "itemOffered": {
+                                "@type": "Service",
+                                "name": "Conector de Carga, Câmera e Áudio",
+                                "description": "Limpeza ou troca de conector USB-C e Lightning, substituição de câmeras, lentes, microfones, alto-falantes e botões."
+                            }
+                        },
+                        {
+                            "@type": "Offer",
+                            "itemOffered": {
+                                "@type": "Service",
+                                "name": "Recuperação de Dados",
+                                "description": "Avaliação técnica para extração de fotos, vídeos e documentos em aparelhos inoperantes com sigilo total."
+                            }
+                        }
+                    ]
+                },
+                "sameAs": [
+                    "https://www.instagram.com/solucellsp/",
+                    "https://wa.me/5511939432371"
+                ]
+            },
+            {
+                "@type": "FAQPage",
+                "@id": "https://www.solucellsp.com.br/#faq",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Como funciona o conserto em casa ou no trabalho em SP?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Após você informar o modelo, o defeito e o seu bairro pelo WhatsApp, confirmamos o orçamento e a disponibilidade da peça. Reparos diretos como troca de tela e bateria podem ser agendados no seu endereço; já reparos complexos de placa lógica contam com coleta e entrega combinadas para uso do maquinário de bancada."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "O conserto fica pronto no mesmo dia?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Na maioria das trocas de tela, bateria e conectores com peça em estoque, conseguimos concluir no mesmo dia. O prazo exato é sempre informado no orçamento antes de você aprovar o atendimento."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Os serviços possuem garantia?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Sim! Todos os reparos realizados pela Solucell SP acompanham garantia técnica sobre o serviço e a peça substituída, com prazo e condições informados claramente no seu orçamento e comprovante de atendimento."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Quais marcas e formas de pagamento vocês aceitam?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Atendemos linha Apple iPhone e principais marcas Android (Samsung, Motorola, Xiaomi, entre outras). As opções de pagamento (Pix e cartão, inclusive parcelamento) são passadas junto com o orçamento pelo WhatsApp."
+                        }
+                    }
+                ]
+            }
         ]
     }
     </script>
@@ -226,6 +363,10 @@
                                 <div class="flex items-center justify-between py-2 border-b border-white/10">
                                     <span class="text-slate-400">Marcas atendidas</span>
                                     <span class="font-semibold text-white">Apple iPhone, Samsung, Motorola, Xiaomi</span>
+                                </div>
+                                <div class="flex items-center justify-between py-2 border-b border-white/10">
+                                    <span class="text-slate-400">Atendimento</span>
+                                    <span class="font-semibold text-white">Seg a Sáb · 08h às 20h</span>
                                 </div>
                                 <div class="flex items-center justify-between py-2">
                                     <span class="text-slate-400">Instagram Oficial</span>
@@ -455,6 +596,31 @@
                         <span class="text-xs font-extrabold uppercase tracking-widest text-[#f6cb7a] block mb-3">Passo 04</span>
                         <h3 class="text-lg font-bold text-white mb-2">Testado + Garantia</h3>
                         <p class="text-sm text-slate-400">Checklist completo de funcionamento na entrega e garantia registrada do serviço executado.</p>
+                    </div>
+                </div>
+
+                <!-- Faixa de Confiança Técnica & Bastidores Reais -->
+                <div class="mt-10 card-luxury rounded-2xl p-6 sm:p-8 border border-[#e5a94e]/25 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-[#f6cb7a]">Segurança &amp; Transparência Total</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white">Acompanhe nossos reparos reais e dicas técnicas</h3>
+                        <p class="text-sm text-slate-300">
+                            Nada é trocado sem sua aprovação prévia. Testamos câmeras, touch, áudio, carga e sensores na entrega e publicamos bastidores de bancada, recuperações e dicas de conservação no nosso perfil oficial.
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
+                        <a href="https://www.instagram.com/solucellsp/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-outline-gold py-3.5 px-6 text-sm">
+                            Ver @solucellsp no Instagram
+                        </a>
+                        <a href="https://wa.me/5511939432371?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Solucell%20SP%20e%20quero%20agendar%20um%20atendimento."
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-gold py-3.5 px-6 text-sm">
+                            Agendar pelo WhatsApp
+                        </a>
                     </div>
                 </div>
             </div>
@@ -705,11 +871,17 @@
                             </svg>
                             <a href="https://www.instagram.com/solucellsp/" target="_blank" rel="noopener noreferrer" class="hover:text-[#f6cb7a] transition-colors">@solucellsp</a>
                         </li>
+                        <li class="flex items-center gap-2.5 text-slate-400 text-xs pt-1">
+                            <svg class="w-4 h-4 text-[#f6cb7a] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>Seg a Sáb · 08h às 20h (agendamento)</span>
+                        </li>
                     </ul>
                 </div>
             </div>
 
-            <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
+            <div class="border-t border-white/10 pt-6 sm:pr-20 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
                 <p>© <span id="footer-year">2026</span> Solucell SP. Todos os direitos reservados.</p>
                 <div class="flex items-center gap-5">
                     <a href="politica-de-privacidade.html" class="hover:text-slate-300 transition-colors">Privacidade</a>
